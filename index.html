@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan Ademaputra (@ademaputraryan) — Portofolio </title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        xBlack: '#000000',
+                        xSurface: '#16181c',
+                        xBorder: '#2f3336',
+                        xMuted: '#71767b',
+                        xBlue: '#1d9bf0',
+                        xBlueHover: '#1a8cd8',
+                        xGreen: '#00ba7c',
+                        xPink: '#f91880',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle geometric grid pattern for the cover banner */
+        .banner-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        html:not(.dark) .banner-grid {
+            background-image:
+                linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+        }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #2f3336; border-radius: 999px; }
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Modal smooth transition */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: scale(0.96) translateY(8px);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Profile avatar framing: centers the subject wearing glasses & brown hoodie */
+        .profile-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 65% 50%;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white text-slate-900 dark:bg-xBlack dark:text-[#e7e9ea] transition-colors duration-200 selection:bg-xBlue/30">
+
+    <!-- Main 3-Column X Layout Container -->
+    <div class="min-h-screen max-w-[1265px] mx-auto flex justify-center">
+
+        <!-- 1. LEFT NAVIGATION SIDEBAR (Desktop & Tablet) -->
+        <aside class="hidden sm:flex flex-col justify-between sticky top-0 h-screen w-[72px] xl:w-[260px] px-2 xl:px-4 py-3 shrink-0">
+            <div class="flex flex-col items-center xl:items-start gap-1">
+                <!-- Brand Monogram -->
+                <a href="#top" onclick="switchTab('posts')" class="w-12 h-12 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-xSurface transition-colors mb-2" aria-label="Home">
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">RA<span class="text-xBlue">.</span></span>
+                </a>
+
+                <!-- Nav Items -->
+                <button onclick="switchTab('posts')" data-nav="posts" class="nav-btn group flex items-center gap-4 px-3 xl:px-4 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface transition-colors w-auto xl:w-full text-left">
+                    <i data-lucide="home" class="w-6 h-6 shrink-0"></i>
+                    <span class="hidden xl:inline text-lg font-bold">Posts</span>
+                </button>
+
+                <button onclick="switchTab('projects')" data-nav="projects" class="nav-btn group flex items-center gap-4 px-3 xl:px-4 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface transition-colors w-auto xl:w-full text-left">
+                    <i data-lucide="folder-git-2" class="w-6 h-6 shrink-0"></i>
+                    <span class="hidden xl:inline text-lg font-medium">Projects</span>
+                </button>
+
+                <button onclick="switchTab('skills')" data-nav="skills" class="nav-btn group flex items-center gap-4 px-3 xl:px-4 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface transition-colors w-auto xl:w-full text-left">
+                    <i data-lucide="cpu" class="w-6 h-6 shrink-0"></i>
+                    <span class="hidden xl:inline text-lg font-medium">Skills</span>
+                </button>
+
+                <button onclick="switchTab('about')" data-nav="about" class="nav-btn group flex items-center gap-4 px-3 xl:px-4 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface transition-colors w-auto xl:w-full text-left">
+                    <i data-lucide="user" class="w-6 h-6 shrink-0"></i>
+                    <span class="hidden xl:inline text-lg font-medium">About</span>
+                </button>
+
+                <a href="https://github.com/Ryan-Ademaputra" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 px-3 xl:px-4 py-3 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface transition-colors w-auto xl:w-full text-left">
+                    <i data-lucide="github" class="w-6 h-6 shrink-0"></i>
+                    <span class="hidden xl:inline text-lg font-medium">GitHub</span>
+                </a>
+
+                <!-- Primary Contact CTA (Styled like X's Post Button) -->
+                <button onclick="openContactModal()" class="mt-4 w-12 h-12 xl:w-full xl:h-12 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <i data-lucide="mail" class="w-5 h-5 xl:hidden"></i>
+                    <span class="hidden xl:inline">Contact</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 2. CENTER FEED COLUMN (600px on Desktop, Full Width on Mobile) -->
+        <main id="top" class="w-full max-w-[600px] min-h-screen sm:border-x border-slate-200 dark:border-xBorder pb-20 sm:pb-12">
+
+            <!-- Sticky Top Bar -->
+            <header class="sticky top-0 z-30 bg-white/85 dark:bg-xBlack/85 backdrop-blur-md px-4 h-[53px] flex items-center justify-between border-b border-slate-200/70 dark:border-xBorder/70">
+                <div class="flex items-center gap-5 min-w-0">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-xSurface transition-colors" aria-label="Scroll to top">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-[17px] leading-tight truncate">Portfolio</h1>
+                        <p class="text-xs text-slate-500 dark:text-xMuted">Machine Learning Engineer</p>
+                    </div>
+                </div>
+                <!-- Mobile Quick Search Toggle -->
+                <button onclick="toggleMobileSearch()" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-xSurface transition-colors" aria-label="Search posts">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-600 dark:text-xMuted"></i>
+                </button>
+            </header>
+
+            <!-- Mobile Search Drawer (Hidden by default) -->
+            <div id="mobile-search-bar" class="hidden lg:hidden px-4 py-2.5 border-b border-slate-200 dark:border-xBorder bg-slate-50 dark:bg-xBlack">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-xMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="mobile-search-input" oninput="handleSearch(this.value)" placeholder="Search posts, projects, skills..." class="w-full pl-10 pr-4 py-2 rounded-full bg-white dark:bg-xSurface border border-slate-200 dark:border-transparent focus:border-xBlue text-sm outline-none transition-colors">
+                </div>
+            </div>
+
+            <!-- Cover Banner -->
+            <div class="relative h-36 sm:h-48 w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0b132b] to-[#111827] dark:from-[#050814] dark:via-[#0b1736] dark:to-[#0f172a]">
+                <div class="absolute inset-0 banner-grid"></div>
+                <!-- Subtle Neural Network SVG Accent -->
+                <svg class="absolute right-0 top-0 h-full w-64 opacity-25 pointer-events-none" viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g stroke="#38bdf8" stroke-width="1">
+                        <line x1="60" y1="45" x2="130" y2="30"/><line x1="60" y1="45" x2="130" y2="90"/><line x1="60" y1="45" x2="130" y2="150"/>
+                        <line x1="60" y1="125" x2="130" y2="30"/><line x1="60" y1="125" x2="130" y2="90"/><line x1="60" y1="125" x2="130" y2="150"/>
+                        <line x1="130" y1="30" x2="205" y2="60"/><line x1="130" y1="90" x2="205" y2="60"/><line x1="130" y1="150" x2="205" y2="60"/>
+                        <line x1="130" y1="30" x2="205" y2="120"/><line x1="130" y1="90" x2="205" y2="120"/><line x1="130" y1="150" x2="205" y2="120"/>
+                    </g>
+                    <g fill="#0f172a" stroke="#1d9bf0" stroke-width="2">
+                        <circle cx="60" cy="45" r="6"/><circle cx="60" cy="125" r="6"/>
+                        <circle cx="130" cy="30" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="130" cy="150" r="6"/>
+                        <circle cx="205" cy="60" r="6"/><circle cx="205" cy="120" r="6"/>
+                    </g>
+                </svg>
+                <!-- Ambient blue/indigo glow -->
+                <div class="absolute -top-12 right-10 w-64 h-64 rounded-full bg-xBlue/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 left-8 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+                <!-- Subtle top-right badge -->
+                <div class="absolute bottom-3 right-4 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 border border-white/10 backdrop-blur-sm text-[11px] font-medium text-slate-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-xGreen"></span>
+                    Open for Collaboration
+                </div>
+            </div>
+
+            <!-- Profile Details Section -->
+            <div class="px-4 pb-3">
+                <!-- Avatar + Action Buttons Row -->
+                <div class="flex items-end justify-between -mt-12 sm:-mt-16 mb-3 relative z-10">
+                    <!-- Main Circular Profile Avatar (Place 1000202783.jpg alongside index.html when deploying) -->
+                    <div class="relative group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-slate-950 dark:bg-[#0d1117] border-4 border-white dark:border-xBlack flex items-center justify-center shadow-md select-none overflow-hidden">
+                            <img src="1000202783.jpg" alt="Ryan Ademaputra" class="profile-avatar-img sync-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="hidden items-center justify-center w-full h-full text-2xl sm:text-4xl font-extrabold tracking-tight text-white">RA<span class="text-xBlue">.</span></span>
+                        </div>
+                        <!-- Optional Local Photo Preview / Swap Button -->
+                        <label for="avatar-upload-input" title="Change profile photo (local preview)" aria-label="Change profile photo"
+                               class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-black/75 hover:bg-xBlue text-white border-2 border-white dark:border-xBlack flex items-center justify-center cursor-pointer transition-colors shadow-sm">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        </label>
+                        <input id="avatar-upload-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                    </div>
+
+                    <!-- Right Action Buttons -->
+                    <div class="flex items-center gap-2 pb-1">
+                        <!-- Theme Toggle Button -->
+                        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme"
+                                class="w-9 h-9 rounded-full border border-slate-300 dark:border-xBorder hover:bg-slate-100 dark:hover:bg-xSurface flex items-center justify-center transition-colors">
+                            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        </button>
+
+                        <!-- Email / DM Icon Button -->
+                        <button onclick="openContactModal()" title="Send a Message" aria-label="Send a Message"
+                                class="w-9 h-9 rounded-full border border-slate-300 dark:border-xBorder hover:bg-slate-100 dark:hover:bg-xSurface flex items-center justify-center transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </button>
+
+                        <!-- High-Contrast GitHub Pill Button -->
+                        <a href="https://github.com/Ryan-Ademaputra" target="_blank" rel="noopener noreferrer"
+                           class="px-4 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-[#eff3f4] dark:hover:bg-[#d7dbdc] text-white dark:text-black font-bold text-sm transition-colors flex items-center gap-1.5">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Name -->
+                <div class="mb-2.5">
+                    <div class="flex items-center gap-1">
+                        <h2 class="text-xl font-extrabold leading-tight">Ryan Ademaputra</h2>
+                        <svg class="w-5 h-5 text-xBlue shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+                            <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Bio -->
+                <p class="text-[15px] leading-snug mb-3">
+                    Machine Learning Engineer • Passionate about vibe coding and exploring AI/ML.
+                </p>
+
+                <!-- Metadata Row -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-slate-500 dark:text-xMuted mb-1">
+                    <span class="inline-flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Semarang, Indonesia</span>
+                    </span>
+                    <button onclick="copyText('ademaputraryan@gmail.com', 'Email copied to clipboard')" class="inline-flex items-center gap-1 text-xBlue hover:underline">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>ademaputraryan@gmail.com</span>
+                    </button>
+                    <span class="inline-flex items-center gap-1">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        <span>Informatics • UNDIP</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Interactive Feed Tabs (Sticky under top bar) -->
+            <div class="sticky top-[53px] z-20 bg-white/90 dark:bg-xBlack/90 backdrop-blur-md border-b border-slate-200 dark:border-xBorder grid grid-cols-4 text-[15px]">
+                <button onclick="switchTab('posts')" data-tab="posts" class="tab-btn relative py-3.5 font-bold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-xSurface/60 transition-colors">
+                    Posts
+                    <span class="tab-indicator absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-xBlue"></span>
+                </button>
+                <button onclick="switchTab('projects')" data-tab="projects" class="tab-btn relative py-3.5 font-medium text-slate-500 dark:text-xMuted hover:bg-slate-100 dark:hover:bg-xSurface/60 transition-colors">
+                    Projects
+                    <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full bg-xBlue"></span>
+                </button>
+                <button onclick="switchTab('skills')" data-tab="skills" class="tab-btn relative py-3.5 font-medium text-slate-500 dark:text-xMuted hover:bg-slate-100 dark:hover:bg-xSurface/60 transition-colors">
+                    Skills
+                    <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-xBlue"></span>
+                </button>
+                <button onclick="switchTab('about')" data-tab="about" class="tab-btn relative py-3.5 font-medium text-slate-500 dark:text-xMuted hover:bg-slate-100 dark:hover:bg-xSurface/60 transition-colors">
+                    About
+                    <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-xBlue"></span>
+                </button>
+            </div>
+
+            <!-- Feed Container (Dynamically rendered) -->
+            <div id="feed-container" class="divide-y divide-slate-200 dark:divide-xBorder"></div>
+
+        </main>
+
+        <!-- 3. RIGHT SIDEBAR (Desktop Only) -->
+        <aside class="hidden lg:block w-[350px] pl-7 pr-4 py-3 shrink-0">
+            <div class="sticky top-3 space-y-4">
+
+                <!-- Live Search Input -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-xMuted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="desktop-search-input" oninput="handleSearch(this.value)" placeholder="Search posts, projects, skills..."
+                           class="w-full pl-11 pr-4 py-2.5 rounded-full bg-slate-100 dark:bg-[#202327] border border-transparent focus:border-xBlue focus:bg-white dark:focus:bg-xBlack text-sm outline-none transition-colors">
+                </div>
+
+                <!-- AI / ML Stack Card ("Who to follow" style) -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-xSurface border border-slate-200/80 dark:border-xBorder/70 overflow-hidden">
+                    <h3 class="px-4 pt-3.5 pb-2.5 text-lg font-extrabold">AI / ML Stack</h3>
+                    <div class="divide-y divide-slate-200/60 dark:divide-xBorder/50">
+                        <!-- Python -->
+                        <div class="px-4 py-3 flex items-center justify-between hover:bg-slate-100/70 dark:hover:bg-white/[0.03] transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/15 text-xBlue flex items-center justify-center shrink-0">
+                                    <i data-lucide="code-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm leading-tight">Python</p>
+                                    <p class="text-xs text-slate-500 dark:text-xMuted">AI &amp; ML Modeling</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-900 dark:bg-[#eff3f4] text-white dark:text-black text-xs font-bold">Core</span>
+                        </div>
+                        <!-- Git -->
+                        <div class="px-4 py-3 flex items-center justify-between hover:bg-slate-100/70 dark:hover:bg-white/[0.03] transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-orange-500/15 text-orange-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="git-branch" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm leading-tight">Git</p>
+                                    <p class="text-xs text-slate-500 dark:text-xMuted">Version Control</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-900 dark:bg-[#eff3f4] text-white dark:text-black text-xs font-bold">Core</span>
+                        </div>
+                        <!-- GitHub -->
+                        <div class="px-4 py-3 flex items-center justify-between hover:bg-slate-100/70 dark:hover:bg-white/[0.03] transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm leading-tight">GitHub</p>
+                                    <p class="text-xs text-slate-500 dark:text-xMuted">Code Collaboration</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-900 dark:bg-[#eff3f4] text-white dark:text-black text-xs font-bold">Core</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Connect Card -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-xSurface border border-slate-200/80 dark:border-xBorder/70 p-4 space-y-3">
+                    <h3 class="text-lg font-extrabold">Connect</h3>
+                    <div class="space-y-2.5 text-sm">
+                        <a href="https://github.com/Ryan-Ademaputra" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.04] transition-colors">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <i data-lucide="github" class="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0"></i>
+                                <span class="font-medium truncate">@Ryan-Ademaputra</span>
+                            </div>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                        </a>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.04] transition-colors">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <i data-lucide="mail" class="w-4 h-4 text-xBlue shrink-0"></i>
+                                <span class="font-medium truncate">ademaputraryan@gmail.com</span>
+                            </div>
+                            <button onclick="copyText('ademaputraryan@gmail.com', 'Email copied to clipboard')" class="p-1.5 rounded-lg hover:bg-slate-300/60 dark:hover:bg-white/10 text-slate-500 dark:text-xMuted" title="Copy email" aria-label="Copy email">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button onclick="openContactModal()" class="w-full py-2.5 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-bold text-sm transition-colors">
+                        Send a Message
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar -->
+    <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-xBlack/95 backdrop-blur-md border-t border-slate-200 dark:border-xBorder flex items-center justify-around h-14 px-2">
+        <button onclick="switchTab('posts')" data-mob-nav="posts" class="mob-nav-btn p-2.5 text-xBlue" aria-label="Posts">
+            <i data-lucide="home" class="w-6 h-6"></i>
+        </button>
+        <button onclick="switchTab('projects')" data-mob-nav="projects" class="mob-nav-btn p-2.5 text-slate-500 dark:text-xMuted" aria-label="Projects">
+            <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+        </button>
+        <button onclick="switchTab('skills')" data-mob-nav="skills" class="mob-nav-btn p-2.5 text-slate-500 dark:text-xMuted" aria-label="Skills">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+        </button>
+        <button onclick="switchTab('about')" data-mob-nav="about" class="mob-nav-btn p-2.5 text-slate-500 dark:text-xMuted" aria-label="About">
+            <i data-lucide="user" class="w-6 h-6"></i>
+        </button>
+        <button onclick="openContactModal()" class="p-2.5 text-slate-500 dark:text-xMuted" aria-label="Contact">
+            <i data-lucide="mail" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <!-- Interactive Contact / DM Modal (X Compose Style) -->
+    <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 dark:bg-[#5b7083]/40 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="handleModalBackdrop(event)">
+        <div class="modal-panel w-full max-w-lg rounded-2xl bg-white dark:bg-xBlack border border-slate-200 dark:border-xBorder shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-4 py-3 flex items-center justify-between border-b border-slate-200 dark:border-xBorder">
+                <button onclick="closeContactModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-xSurface flex items-center justify-center transition-colors" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-slate-900 dark:bg-xSurface border border-slate-200 dark:border-xBorder overflow-hidden flex items-center justify-center text-[10px] font-bold text-white shrink-0">
+                        <img src="1000202783.jpg" alt="Ryan Ademaputra" class="profile-avatar-img sync-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden items-center justify-center w-full h-full">RA</span>
+                    </div>
+                    <span class="font-bold text-sm">Direct Message to @ryanademaputra</span>
+                </div>
+                <div class="w-8"></div>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="contact-form" onsubmit="submitContactForm(event)" class="p-4 sm:p-5 space-y-4">
+                <div>
+                    <label for="dm-name" class="block text-xs font-semibold text-slate-500 dark:text-xMuted mb-1">Your Name</label>
+                    <input id="dm-name" type="text" required placeholder="Alex Morgan"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-xSurface border border-slate-200 dark:border-xBorder focus:border-xBlue text-sm outline-none transition-colors">
+                </div>
+                <div>
+                    <label for="dm-email" class="block text-xs font-semibold text-slate-500 dark:text-xMuted mb-1">Your Email</label>
+                    <input id="dm-email" type="email" required placeholder="alex@company.com"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-xSurface border border-slate-200 dark:border-xBorder focus:border-xBlue text-sm outline-none transition-colors">
+                </div>
+                <div>
+                    <label for="dm-message" class="block text-xs font-semibold text-slate-500 dark:text-xMuted mb-1">Message</label>
+                    <textarea id="dm-message" rows="4" required placeholder="Hi Ryan, let's collaborate on an AI/ML project..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-xSurface border border-slate-200 dark:border-xBorder focus:border-xBlue text-sm outline-none resize-none transition-colors"></textarea>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-xBorder">
+                    <button type="button" onclick="copyText('ademaputraryan@gmail.com', 'Email copied to clipboard')" class="inline-flex items-center gap-1.5 text-xs font-medium text-xBlue hover:underline">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy ademaputraryan@gmail.com</span>
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-bold text-sm transition-colors">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] transform translate-y-12 opacity-0 pointer-events-none transition-all duration-200">
+        <div class="px-4 py-2.5 rounded-lg bg-xBlue text-white font-medium text-sm shadow-lg flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+            <span id="toast-message">Action completed</span>
+        </div>
+    </div>
+
+    <script>
+        // Portfolio Feed Data
+        const postsData = [
+            {
+                id: 'pinned-about',
+                tabs: ['posts', 'about'],
+                pinned: true,
+                tag: 'Pinned',
+                topic: 'Introduction & Collaboration',
+                text: `Hi, I'm Ryan Ademaputra — a Machine Learning Engineer and Informatics student at Universitas Diponegoro (Semarang, Indonesia).\n\nPassionate about vibe coding and exploring AI/ML to turn ideas into practical, intelligent systems. Always open to learning, building, and collaborating.`,
+                card: {
+                    type: 'about-meta',
+                    items: [
+                        { label: 'Role', value: 'Machine Learning Engineer' },
+                        { label: 'University', value: 'Universitas Diponegoro (UNDIP)' },
+                        { label: 'Focus', value: 'AI / ML & Vibe Coding' }
+                    ]
+                },
+                stats: { replies: 4, reposts: 12, likes: 48 }
+            },
+            {
+                id: 'featured-ml',
+                tabs: ['posts', 'projects'],
+                pinned: false,
+                tag: 'Featured',
+                topic: 'Machine Learning Projects',
+                text: `Exploring data pipelines, model training, and evaluation through hands-on Machine Learning experiments. All code and notebooks are versioned and published openly on GitHub.`,
+                card: {
+                    type: 'repo',
+                    badge: 'Coding & ML',
+                    title: 'Machine Learning Projects',
+                    repo: 'Ryan-Ademaputra / Machine-Learning',
+                    description: 'End-to-end machine learning experiments built with Python — covering data preprocessing, feature engineering, model training, and performance evaluation.',
+                    tags: ['Python', 'Git', 'GitHub'],
+                    url: 'https://github.com/Ryan-Ademaputra'
+                },
+                stats: { replies: 3, reposts: 9, likes: 36 }
+            },
+            {
+                id: 'skills-snapshot',
+                tabs: ['posts', 'skills'],
+                pinned: false,
+                tag: 'AI / ML',
+                topic: 'AI / ML Tech Stack',
+                text: `Keeping my core workflow focused and reliable. Here is the primary stack I use daily for AI / ML development and version control:`,
+                card: {
+                    type: 'skills',
+                    category: 'AI / ML',
+                    skills: [
+                        { name: 'Python', desc: 'Core language for data & ML modeling', icon: 'code-2' },
+                        { name: 'Git', desc: 'Clean branching & experiment tracking', icon: 'git-branch' },
+                        { name: 'GitHub', desc: 'Open-source repositories & collaboration', icon: 'github' }
+                    ]
+                },
+                stats: { replies: 2, reposts: 7, likes: 29 }
+            },
+            {
+                id: 'open-collab',
+                tabs: ['posts', 'about'],
+                pinned: false,
+                tag: 'Connect',
+                topic: 'Project Collaboration',
+                text: `Have an AI/ML idea, research project, or engineering collaboration in mind? Feel free to reply directly here or send an email to ademaputraryan@gmail.com.`,
+                card: {
+                    type: 'cta',
+                    title: 'Start a conversation',
+                    subtitle: 'Available for ML projects, discussions, and vibe coding sessions.'
+                },
+                stats: { replies: 5, reposts: 6, likes: 24 }
+            }
+        ];
+
+        // Interactive state for likes, reposts, bookmarks
+        const interactionState = {
+            liked: new Set(),
+            reposted: new Set(),
+            bookmarked: new Set()
+        };
+
+        let currentTab = 'posts';
+        let searchQuery = '';
+        // Current avatar source (defaults to 1000202783.jpg; updates if user swaps photo locally)
+        let currentAvatarSrc = '1000202783.jpg';
+
+        // Handle local photo upload via FileReader to preview/swap avatar across the page
+        function handleAvatarUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentAvatarSrc = e.target.result;
+                document.querySelectorAll('.sync-avatar').forEach(img => {
+                    img.src = currentAvatarSrc;
+                    img.style.display = 'block';
+                    if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+                });
+                renderFeed();
+                showToast('Profile photo updated');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Verified SVG helper
+        const verifiedSvg = `<svg class="w-4 h-4 text-xBlue shrink-0 inline-block" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>`;
+
+        // Render embedded rich preview cards
+        function renderCard(card) {
+            if (!card) return '';
+
+            if (card.type === 'repo') {
+                return `
+                    <div class="mt-3 rounded-2xl border border-slate-200 dark:border-xBorder overflow-hidden bg-slate-50/70 dark:bg-xSurface/60 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-xBlue/15 text-xBlue text-xs font-semibold">${card.badge}</span>
+                                <span class="text-xs text-slate-500 dark:text-xMuted flex items-center gap-1">
+                                    <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-[15px] text-slate-900 dark:text-white">${card.title}</h4>
+                            <p class="text-xs text-slate-500 dark:text-xMuted mt-0.5 mb-2">${card.repo}</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${card.description}</p>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-xBorder/70">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${card.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-xBlack border border-slate-200 dark:border-xBorder text-xs font-medium text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+                                </div>
+                                <a href="${card.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-xBlue hover:underline">
+                                    View Repository <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (card.type === 'skills') {
+                return `
+                    <div class="mt-3 rounded-2xl border border-slate-200 dark:border-xBorder bg-slate-50/70 dark:bg-xSurface/60 p-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            ${card.skills.map(s => `
+                                <div class="p-3 rounded-xl bg-white dark:bg-xBlack border border-slate-200 dark:border-xBorder">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <i data-lucide="${s.icon}" class="w-4 h-4 text-xBlue"></i>
+                                        <span class="font-bold text-sm">${s.name}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 dark:text-xMuted leading-snug">${s.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (card.type === 'about-meta') {
+                return `
+                    <div class="mt-3 rounded-2xl border border-slate-200 dark:border-xBorder bg-slate-50/70 dark:bg-xSurface/60 p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${card.items.map(item => `
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-xMuted font-semibold">${item.label}</p>
+                                <p class="text-xs font-bold mt-0.5">${item.value}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (card.type === 'cta') {
+                return `
+                    <div class="mt-3 rounded-2xl border border-slate-200 dark:border-xBorder bg-slate-50/70 dark:bg-xSurface/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="font-bold text-sm">${card.title}</p>
+                            <p class="text-xs text-slate-500 dark:text-xMuted mt-0.5">${card.subtitle}</p>
+                        </div>
+                        <button onclick="openContactModal('Collaboration Inquiry')" class="px-4 py-2 rounded-full bg-xBlue hover:bg-xBlueHover text-white font-bold text-xs transition-colors shrink-0">
+                            Send a DM
+                        </button>
+                    </div>
+                `;
+            }
+
+            return '';
+        }
+
+        // Render Feed
+        function renderFeed() {
+            const container = document.getElementById('feed-container');
+            const query = searchQuery.trim().toLowerCase();
+
+            const filtered = postsData.filter(post => {
+                const matchesTab = query ? true : post.tabs.includes(currentTab);
+                if (!matchesTab) return false;
+                if (!query) return true;
+
+                const searchable = [
+                    post.text,
+                    post.tag,
+                    post.topic,
+                    post.card ? JSON.stringify(post.card) : ''
+                ].join(' ').toLowerCase();
+
+                return searchable.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="py-16 px-6 text-center">
+                        <p class="font-bold text-lg mb-1">No results for "${escapeHtml(searchQuery)}"</p>
+                        <p class="text-sm text-slate-500 dark:text-xMuted">Try searching for Python, Machine Learning, Git, or UNDIP.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(post => {
+                const isLiked = interactionState.liked.has(post.id);
+                const isReposted = interactionState.reposted.has(post.id);
+                const isBookmarked = interactionState.bookmarked.has(post.id);
+
+                const likeCount = post.stats.likes + (isLiked ? 1 : 0);
+                const repostCount = post.stats.reposts + (isReposted ? 1 : 0);
+
+                return `
+                    <article class="px-4 py-3.5 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-colors">
+                        ${post.pinned ? `
+                            <div class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-xMuted mb-1.5 ml-8">
+                                <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                                <span>Pinned</span>
+                            </div>
+                        ` : ''}
+
+                        <div class="flex gap-3">
+                            <!-- Post Avatar -->
+                            <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-xSurface border border-slate-200 dark:border-xBorder flex items-center justify-center font-bold text-xs text-white shrink-0 select-none overflow-hidden">
+                                <img src="${currentAvatarSrc}" alt="Ryan Ademaputra" class="profile-avatar-img sync-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <span class="hidden items-center justify-center w-full h-full">RA</span>
+                            </div>
+
+                            <!-- Post Body -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1 text-[15px] min-w-0 truncate">
+                                        <span class="font-bold truncate">Ryan Ademaputra</span>
+                                        ${verifiedSvg}
+                                        <span class="text-slate-500 dark:text-xMuted truncate">@ryanademaputra</span>
+                                        <span class="text-slate-500 dark:text-xMuted">&middot;</span>
+                                        <span class="text-slate-500 dark:text-xMuted text-xs font-medium">${post.tag}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Post Copy -->
+                                <p class="text-[15px] leading-relaxed whitespace-pre-line mt-1">${post.text}</p>
+
+                                <!-- Embedded Rich Card -->
+                                ${renderCard(post.card)}
+
+                                <!-- Interactive Action Bar -->
+                                <div class="flex items-center justify-between max-w-[440px] mt-3 -ml-2 text-slate-500 dark:text-xMuted">
+                                    <!-- Reply -->
+                                    <button onclick="openContactModal('Re: ${post.topic}')" class="group flex items-center gap-1.5 hover:text-xBlue transition-colors" title="Reply / Message">
+                                        <span class="p-2 rounded-full group-hover:bg-xBlue/10 transition-colors">
+                                            <i data-lucide="message-circle" class="w-[18px] h-[18px]"></i>
+                                        </span>
+                                        <span class="text-xs">${post.stats.replies}</span>
+                                    </button>
+
+                                    <!-- Repost -->
+                                    <button onclick="toggleRepost('${post.id}')" class="group flex items-center gap-1.5 ${isReposted ? 'text-xGreen' : 'hover:text-xGreen'} transition-colors" title="Repost">
+                                        <span class="p-2 rounded-full group-hover:bg-xGreen/10 transition-colors">
+                                            <i data-lucide="repeat-2" class="w-[18px] h-[18px]"></i>
+                                        </span>
+                                        <span class="text-xs">${repostCount}</span>
+                                    </button>
+
+                                    <!-- Like -->
+                                    <button onclick="toggleLike('${post.id}')" class="group flex items-center gap-1.5 ${isLiked ? 'text-xPink' : 'hover:text-xPink'} transition-colors" title="Like">
+                                        <span class="p-2 rounded-full group-hover:bg-xPink/10 transition-colors">
+                                            <i data-lucide="heart" class="w-[18px] h-[18px] ${isLiked ? 'fill-current' : ''}"></i>
+                                        </span>
+                                        <span class="text-xs">${likeCount}</span>
+                                    </button>
+
+                                    <!-- Bookmark -->
+                                    <button onclick="toggleBookmark('${post.id}')" class="group flex items-center ${isBookmarked ? 'text-xBlue' : 'hover:text-xBlue'} transition-colors" title="Bookmark">
+                                        <span class="p-2 rounded-full group-hover:bg-xBlue/10 transition-colors">
+                                            <i data-lucide="bookmark" class="w-[18px] h-[18px] ${isBookmarked ? 'fill-current' : ''}"></i>
+                                        </span>
+                                    </button>
+
+                                    <!-- Share -->
+                                    <button onclick="copyText(window.location.href, 'Profile link copied')" class="group flex items-center hover:text-xBlue transition-colors" title="Share">
+                                        <span class="p-2 rounded-full group-hover:bg-xBlue/10 transition-colors">
+                                            <i data-lucide="share" class="w-[18px] h-[18px]"></i>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Switch Active Tab
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update center tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('font-medium', !isActive);
+                btn.classList.toggle('text-slate-900', isActive);
+                btn.classList.toggle('dark:text-white', isActive);
+                btn.classList.toggle('text-slate-500', !isActive);
+                btn.classList.toggle('dark:text-xMuted', !isActive);
+                const indicator = btn.querySelector('.tab-indicator');
+                if (indicator) indicator.classList.toggle('hidden', !isActive);
+            });
+
+            // Update desktop left nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === tab;
+                const label = btn.querySelector('span');
+                if (label) {
+                    label.classList.toggle('font-bold', isActive);
+                    label.classList.toggle('font-medium', !isActive);
+                }
+            });
+
+            // Update mobile bottom nav
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                const isActive = btn.dataset.mobNav === tab;
+                btn.classList.toggle('text-xBlue', isActive);
+                btn.classList.toggle('text-slate-500', !isActive);
+                btn.classList.toggle('dark:text-xMuted', !isActive);
+            });
+
+            renderFeed();
+        }
+
+        // Live Search Handler
+        function handleSearch(value) {
+            searchQuery = value;
+            const deskInput = document.getElementById('desktop-search-input');
+            const mobInput = document.getElementById('mobile-search-input');
+            if (deskInput && deskInput.value !== value) deskInput.value = value;
+            if (mobInput && mobInput.value !== value) mobInput.value = value;
+            renderFeed();
+        }
+
+        function toggleMobileSearch() {
+            const bar = document.getElementById('mobile-search-bar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('mobile-search-input').focus();
+            }
+        }
+
+        // Post Interactions
+        function toggleLike(id) {
+            if (interactionState.liked.has(id)) {
+                interactionState.liked.delete(id);
+            } else {
+                interactionState.liked.add(id);
+            }
+            renderFeed();
+        }
+
+        function toggleRepost(id) {
+            if (interactionState.reposted.has(id)) {
+                interactionState.reposted.delete(id);
+            } else {
+                interactionState.reposted.add(id);
+            }
+            renderFeed();
+        }
+
+        function toggleBookmark(id) {
+            if (interactionState.bookmarked.has(id)) {
+                interactionState.bookmarked.delete(id);
+                showToast('Removed from bookmarks');
+            } else {
+                interactionState.bookmarked.add(id);
+                showToast('Saved to bookmarks');
+            }
+            renderFeed();
+        }
+
+        // Theme Toggle (Light / Dark)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+        }
+
+        // Contact / DM Modal
+        const contactModal = document.getElementById('contact-modal');
+        const dmMessageInput = document.getElementById('dm-message');
+
+        function openContactModal(prefillTopic = '') {
+            if (prefillTopic) {
+                dmMessageInput.value = `[${prefillTopic}] Hi Ryan, `;
+            } else {
+                dmMessageInput.value = '';
+            }
+            contactModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            contactModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleModalBackdrop(e) {
+            if (e.target === contactModal) closeContactModal();
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            document.getElementById('contact-form').reset();
+            closeContactModal();
+            showToast('Message sent to Ryan Ademaputra!');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeContactModal();
+        });
+
+        // Clipboard Copy Utility (iFrame safe)
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Unable to copy automatically');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // Initial Render
+        lucide.createIcons();
+        renderFeed();
+    </script>
+</body>
+</html>
